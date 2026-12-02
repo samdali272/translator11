@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json"><title>مترجم الفيديو</title>
+<style>
+body{margin:0;font-family:system-ui,"Noto Sans Arabic",sans-serif;background:#0f172a;color:#f1f5f9;display:flex;justify-content:center}
+main{width:100%;max-width:560px;padding:18px;box-sizing:border-box}
+h1{font-size:22px;margin:6px 0}p,small{color:#94a3b8;line-height:1.6}
+input[type=password],input[type=text]{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#f1f5f9;font-size:16px;direction:ltr}
+label.pick{display:block;border:2px dashed #475569;border-radius:14px;padding:26px 12px;text-align:center;cursor:pointer;margin-top:12px}
+button,a.btn{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#04210f;font-size:17px;font-weight:700;text-align:center;text-decoration:none}
+button:disabled{opacity:.45}button.alt,a.alt{background:#334155;color:#f1f5f9}
+#vwrap{position:relative;margin-top:12px}video,canvas{width:100%;border-radius:12px;background:#000;display:block}
+#cap{position:absolute;bottom:22%;left:4%;right:4%;text-align:center;color:#fff;font-weight:700;font-size:clamp(14px,4.2vw,22px);text-shadow:0 0 4px #000,0 0 4px #000,0 0 6px #000;pointer-events:none;direction:rtl}
+#st{margin-top:12px;font-weight:600}.err{color:#f87171}
+progress{width:100%;margin-top:8px}details{margin-top:12px}summary{color:#94a3b8}
+</style></head><body><main>
+<h1>ترجمة الفيديو للعربي</h1>
+<p>اختار فيديو بأي لغة. هيطلعلك ترجمة عربية، وتقدر تنزل الفيديو والترجمة مكتوبة عليه. كل ده شغال على موبايلك.</p>
+<details id="keybox"><summary>مفتاح Gemini (مرة واحدة بس)</summary>
+<p><small>المفتاح بيتحفظ على موبايلك بس، ومش بيتبعت لأي حد غير جوجل.</small></p>
+<input id="key" type="password" placeholder="الصق المفتاح هنا" autocomplete="off">
+<button class="alt" id="savekey">حفظ المفتاح</button></details>
+<label class="pick"><input id="f" type="file" accept="video/*" hidden><span id="pn">اضغط لاختيار فيديو (لحد 5 دقايق)</span></label>
+<button id="go" disabled>ابدأ الترجمة</button>
+<progress id="pg" max="100" value="0" hidden></progress>
+<div id="st"></div>
+<div id="vwrap" hidden><video id="v" controls playsinline></video><div id="cap"></div></div>
+<div id="res"></div>
+<script src="app.js"></script>
+</main></body></html>
